@@ -14,8 +14,12 @@ public class User {
     private Long id;
 
     @NotBlank(message = "Full name is required")
-    @Size(min = 3, max = 100, message = "Full name must be between 3 and 100 characters")
-    @Column(nullable = false)
+    @Size(
+        min = 3,
+        max = 100,
+        message = "Full name must be between 3 and 100 characters"
+    )
+    @Column(nullable = false, length = 100)
     private String fullName;
 
     @NotBlank(message = "Email is required")
@@ -24,13 +28,21 @@ public class User {
     private String email;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 6, max = 100, message = "Password must be at least 6 characters")
-    @Column(nullable = false)
+    @Size(
+        min = 6,
+        max = 100,
+        message = "Password must be at least 6 characters"
+    )
+    @Column(nullable = false, length = 100)
     private String password;
 
     @NotBlank(message = "Phone number is required")
-    @Size(min = 10, max = 15, message = "Phone number must be between 10 and 15 characters")
-    @Column(nullable = false)
+    @Size(
+        min = 10,
+        max = 15,
+        message = "Phone number must be between 10 and 15 characters"
+    )
+    @Column(nullable = false, length = 15)
     private String phone;
 
     @Column(nullable = false)
