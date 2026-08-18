@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Books - Online Book Store</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .add-button {
+            background: #28a745;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .add-button:hover {
+            background: #218838;
+        }
+
+        .search {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search input {
+            flex: 1;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .search button {
+            padding: 11px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .book-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .no-image {
+            height: 220px;
+            background: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #777;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .book-card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .author {
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 5px 9px;
+            border-radius: 15px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 8px;
+        }
+
+        .stock {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .view-button {
+            display: block;
+            text-align: center;
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .view-button:hover {
+            background: #0056b3;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            color: #777;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>📚 Online Book Store</h1>
+
+        <a class="add-button"
+           th:href="@{/books/add}">
+            + Add Book
+        </a>
+
+    </div>
+
+    <div class="search">
+
+        <form th:action="@{/books}" method="get">
+
+            <input
+                type="text"
+                name="keyword"
+                th:value="${keyword}"
+                placeholder="Search by title or author">
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="books"
+         th:if="${not #lists.isEmpty(books)}">
+
+        <div class="book-card"
+             th:each="book : ${books}">
+
+            <div th:if="${book.imageUrl != null and !book.imageUrl.isEmpty()}">
+
+                <img class="book-image"
+                     th:src="${book.imageUrl}"
+                     th:alt="${book.title}">
+
+            </div>
+
+            <div class="no-image"
+                 th:unless="${book.imageUrl != null and !book.imageUrl.isEmpty()}">
+
+                📖 No Image
+
+            </div>
+
+            <h2 th:text="${book.title}">
+                Book Title
+            </h2>
+
+            <p class="author">
+                By <span th:text="${book.author}">Author</span>
+            </p>
+
+            <span class="category"
+                  th:text="${book.category}">
+                Category
+            </span>
+
+            <p class="price">
+                ₹<span th:text="${book.price}">0.00</span>
+            </p>
+
+            <p class="stock">
+                Stock:
+                <span th:text="${book.stock}">
+                    0
+                </span>
+            </p>
+
+            <a class="view-button"
+               th:href="@{/books/{id}(id=${book.id})}">
+                View Details
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="empty"
+         th:unless="${not #lists.isEmpty(books)}">
+
+        <h2>No books found</h2>
+
+        <p>
+            Add your first book to the store.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
